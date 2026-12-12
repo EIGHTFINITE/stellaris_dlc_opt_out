@@ -6222,6 +6222,7 @@ country_event = {
 				is_gestalt_node = no
 			}
 			save_event_target_as = shroud_warped_leader
+			freeze_leader_age = yes
 			exile_leader_as = shroud_warped_leader
 		}
 		roll_boon_high = yes
@@ -6352,6 +6353,7 @@ country_event = {
 	immediate = {
 		return_leader_from_exile = from
 		from = {
+			freeze_leader_age = no
 			add_trait = { trait = leader_trait_shroud_warped }
 		}
 	}
@@ -7050,24 +7052,7 @@ country_event = {
 			has_technology = tech_zro_launcher
 			has_tech_option = tech_zro_launcher
 		}
-		OR = {
-			AND = {
-				NOT = { has_covenant = the_eater_of_worlds }
-				is_in_domain = the_eater_of_worlds
-			}
-			AND = {
-				NOT = { has_covenant = the_composer_of_strands }
-				is_in_domain = the_composer_of_strands
-			}
-			AND = {
-				NOT = { has_covenant = the_cradle_of_souls }
-				is_in_domain = the_cradle_of_souls
-			}
-			AND = {
-				NOT = { has_covenant = the_instrument_of_desire }
-				is_in_domain = the_instrument_of_desire
-			}
-		}
+		can_roll_psionic_component_delve = yes
 	}
 
 	weight_multiplier = {
@@ -7200,24 +7185,7 @@ country_event = {
 			has_technology = tech_psionic_lightning
 			has_tech_option = tech_psionic_lightning
 		}
-		OR = {
-			AND = {
-				NOT = { has_covenant = the_eater_of_worlds }
-				is_in_domain = the_eater_of_worlds
-			}
-			AND = {
-				NOT = { has_covenant = the_composer_of_strands }
-				is_in_domain = the_composer_of_strands
-			}
-			AND = {
-				NOT = { has_covenant = the_cradle_of_souls }
-				is_in_domain = the_cradle_of_souls
-			}
-			AND = {
-				NOT = { has_covenant = the_instrument_of_desire }
-				is_in_domain = the_instrument_of_desire
-			}
-		}
+		can_roll_psionic_component_delve = yes
 	}
 
 	weight_multiplier = {
@@ -7373,24 +7341,7 @@ country_event = {
 			has_technology = tech_psionic_bombers
 			has_tech_option = tech_psionic_bombers
 		}
-		OR = {
-			AND = {
-				NOT = { has_covenant = the_eater_of_worlds }
-				is_in_domain = the_eater_of_worlds
-			}
-			AND = {
-				NOT = { has_covenant = the_composer_of_strands }
-				is_in_domain = the_composer_of_strands
-			}
-			AND = {
-				NOT = { has_covenant = the_cradle_of_souls }
-				is_in_domain = the_cradle_of_souls
-			}
-			AND = {
-				NOT = { has_covenant = the_instrument_of_desire }
-				is_in_domain = the_instrument_of_desire
-			}
-		}
+		can_roll_psionic_component_delve = yes
 	}
 
 	weight_multiplier = {
@@ -7538,24 +7489,7 @@ country_event = {
 			has_technology = tech_psionic_disruptor
 			has_tech_option = tech_psionic_disruptor
 		}
-		OR = {
-			AND = {
-				NOT = { has_covenant = the_eater_of_worlds }
-				is_in_domain = the_eater_of_worlds
-			}
-			AND = {
-				NOT = { has_covenant = the_composer_of_strands }
-				is_in_domain = the_composer_of_strands
-			}
-			AND = {
-				NOT = { has_covenant = the_cradle_of_souls }
-				is_in_domain = the_cradle_of_souls
-			}
-			AND = {
-				NOT = { has_covenant = the_instrument_of_desire }
-				is_in_domain = the_instrument_of_desire
-			}
-		}
+		can_roll_psionic_component_delve = yes
 	}
 
 	weight_multiplier = {
@@ -10105,9 +10039,14 @@ country_event = {
 		}
 		hidden_effect = {
 			event_target:mindwarden_enclave_country = {
-				add_trust = {
-					who = root
-					amount = @positive_opinion
+				if = {
+					limit = {
+						NOT = { is_same_value = root }
+					}
+					add_trust = {
+						who = root
+						amount = @positive_opinion
+					}
 				}
 				give_mindwarden_dividends_modifiers = {
 					FLAG = zro_bought
@@ -10186,9 +10125,14 @@ country_event = {
 		}
 		hidden_effect = {
 			event_target:mindwarden_enclave_country = {
-				add_trust = {
-					who = root
-					amount = @positive_opinion
+				if = {
+					limit = {
+						NOT = { is_same_value = root }
+					}
+					add_trust = {
+						who = root
+						amount = @positive_opinion
+					}
 				}
 				give_mindwarden_dividends_modifiers = {
 					FLAG = police_recruited
