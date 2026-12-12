@@ -40,19 +40,7 @@ ship_event = {
 			}
 		}
 		FROM = {
-			has_anomaly = no
-
-			# Only on planets that don't have something else going on.
-			NOR = {
-				has_planet_flag = precursor_world
-				exists = archaeological_site
-			}
-
-			# needs to be a barren planet.
-			OR = {
-				is_planet_class = pc_barren
-				is_planet_class = pc_barren_cold
-			}
+			is_valid_inetian_intro_planet = yes
 		}
 	}
 
@@ -1908,14 +1896,7 @@ ship_event = {
 			}
 		}
 		FROM = {
-			NOR = {
-				has_anomaly = yes
-				is_star = yes
-				can_have_habitable_deposits = yes
-				has_planet_flag = precursor_world
-				exists = archaeological_site
-				is_planet_class = pc_gas_giant
-			}
+			is_valid_adakkaria_intro_planet = yes
 		}
 	}
 
